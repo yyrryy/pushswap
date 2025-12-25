@@ -3,18 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   ft_tolower.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ycontre <ycontre@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aaliali <aaliali@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2023/10/30 14:49:15 by ycontre           #+#    #+#             */
-/*   Updated: 2023/10/31 12:26:33 by ycontre          ###   ########.fr       */
+/*   Created: 2025/10/15 10:24:30 by aaliali           #+#    #+#             */
+/*   Updated: 2025/10/20 09:47:50 by aaliali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
-
 int	ft_tolower(int c)
 {
-	if (c >= 'A' && c <= 'Z')
+	if (c >= 65 && c <= 90)
 		c += 32;
-	return ((unsigned char)c);
+	return (c);
 }

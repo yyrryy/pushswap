@@ -3,16 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_isalpha.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ycontre <ycontre@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aaliali <aaliali@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2023/10/30 11:16:24 by ycontre           #+#    #+#             */
-/*   Updated: 2023/11/01 15:18:36 by ycontre          ###   ########.fr       */
+/*   Created: 2025/10/15 10:24:30 by aaliali           #+#    #+#             */
+/*   Updated: 2025/11/01 09:42:45 by aaliali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
-
 int	ft_isalpha(int c)
 {
-	return ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z'));
+	return ((c >= 65 && c <= 90) || (c >= 97 && c <= 122));
 }

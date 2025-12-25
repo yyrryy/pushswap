@@ -3,63 +3,61 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strtrim.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ycontre <ycontre@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aaliali <aaliali@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2023/10/31 10:05:51 by ycontre           #+#    #+#             */
-/*   Updated: 2023/11/29 15:46:31 by ycontre          ###   ########.fr       */
+/*   Created: 2025/10/17 15:38:49 by aaliali           #+#    #+#             */
+/*   Updated: 2025/11/03 22:19:03 by aaliali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include"libft.h"
 
-static int	is_in_set(char c, char *set)
+static int	inset(char c, const char *set)
 {
-	int	i;
-
-	i = 0;
-	while (set[i])
+	while (*set)
 	{
-		if (c == set[i])
+		if (c == *set)
 			return (1);
-		i++;
+		set++;
 	}
 	return (0);
 }
 
-static char	*ft_verif(char **s1, char *set)
+static char	*handleempty(void)
 {
-	if (!(*s1) || !set)
+	char	*ptr;
+
+	ptr = malloc(1);
+	if (!ptr)
 		return (NULL);
-	while (is_in_set(**s1, set))
-		(*s1)++;
-	return (*s1);
+	ptr[0] = '\0';
+	return (ptr);
 }
 
-char	*ft_strtrim(char *s1, char *set)
+char	*ft_strtrim(char const *s1, char const *set)
 {
-	int		i;
-	int		end;
-	char	*string;
+	char	*ptr;
+	size_t	i;
+	size_t	end;
+	int		iptr;
 
-	if (ft_verif(&s1, set) == NULL)
+	if (!s1 || !set)
 		return (NULL);
-	i = -1;
-	end = -1;
-	while (s1[++i])
-	{
-		if (is_in_set(s1[i], set) && end == -1)
-			end = i;
-		if (is_in_set(s1[i], set) == 0)
-			end = -1;
-	}
-	if (end == -1)
-		end = i;
-	string = malloc((end + 1) * sizeof(char));
-	if (string == NULL)
+	end = ft_strlen(s1);
+	if (end == 0)
+		return (handleempty());
+	end -= 1;
+	i = 0;
+	while (s1[i] && inset(s1[i], set))
+		i++;
+	while (end > i && inset(s1[end], set))
+		end--;
+	ptr = malloc((end - i) + 2);
+	if (!ptr)
 		return (NULL);
-	i = -1;
-	while (++i < end)
-		string[i] = s1[i];
-	string[i] = '\0';
-	return (string);
+	iptr = 0;
+	while (i <= end)
+		ptr[iptr++] = s1[i++];
+	ptr[iptr] = '\0';
+	return (ptr);
 }

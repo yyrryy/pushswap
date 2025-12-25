@@ -3,32 +3,37 @@
 /*                                                        :::      ::::::::   */
 /*   ft_substr.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ycontre <ycontre@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aaliali <aaliali@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2023/10/30 17:19:18 by ycontre           #+#    #+#             */
-/*   Updated: 2023/11/26 15:17:03 by ycontre          ###   ########.fr       */
+/*   Created: 2025/10/17 13:05:53 by aaliali           #+#    #+#             */
+/*   Updated: 2025/11/03 22:21:15 by aaliali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include"libft.h"
 
-char	*ft_substr(char *s, unsigned int start, size_t len)
+char	*ft_substr(char const *s, size_t start, size_t len)
 {
-	char	*substr;
+	size_t	slen;
 	size_t	i;
+	char	*dup;
 
-	if (s == NULL)
+	if (!s)
 		return (NULL);
-	if (start > ft_strlen(s) + 1)
-		return ((char *)ft_calloc(1, 1));
-	if (ft_strlen(s) + 1 - start < len)
-		len = ft_strlen(s) - start;
-	substr = (char *)ft_calloc(len + 1, 1);
-	if (!substr)
+	slen = ft_strlen(s);
+	if (start >= slen)
+		return (ft_strdup(""));
+	if (start + len >= slen)
+		len = slen - start;
+	dup = malloc(len + 1);
+	if (!dup)
 		return (NULL);
 	i = 0;
-	while (s[start] && i < len)
-		substr[i++] = s[start++];
-	substr[i] = '\0';
-	return (substr);
+	while (i < len)
+	{
+		dup[i] = s[start + i];
+		i++;
+	}
+	dup[i] = '\0';
+	return (dup);
 }

@@ -1,27 +1,25 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_lstiter.c                                       :+:      :+:    :+:   */
+/*   ft_lstnew_bonus.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ycontre <ycontre@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aaliali <aaliali@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2023/11/01 17:03:57 by ycontre           #+#    #+#             */
-/*   Updated: 2023/11/03 14:32:18 by ycontre          ###   ########.fr       */
+/*   Created: 2025/10/19 08:22:58 by aaliali           #+#    #+#             */
+/*   Updated: 2025/10/28 11:29:52 by aaliali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include"libft.h"
 
-void	ft_lstiter(t_list *lst, void (*f)(void *))
+t_list	*ft_lstnew(void *content)
 {
-	t_list	*list;
+	t_list	*newnode;
 
-	if (lst == NULL || f == NULL)
-		return ;
-	list = lst;
-	while (list)
-	{
-		f(list->content);
-		list = list->next;
-	}
+	newnode = malloc(sizeof(t_list));
+	if (!newnode)
+		return (NULL);
+	newnode -> content = content;
+	newnode -> next = NULL;
+	return (newnode);
 }

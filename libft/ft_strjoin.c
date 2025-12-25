@@ -3,40 +3,53 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strjoin.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ycontre <ycontre@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aaliali <aaliali@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2023/10/30 17:41:14 by ycontre           #+#    #+#             */
-/*   Updated: 2023/11/26 15:17:12 by ycontre          ###   ########.fr       */
+/*   Created: 2025/10/17 15:13:34 by aaliali           #+#    #+#             */
+/*   Updated: 2025/11/04 20:56:04 by aaliali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include"libft.h"
 
-char	*ft_strjoin(char *s1, char *s2)
+static char	*joining(size_t s1len, size_t s2len, const char *s1, const char *s2)
 {
-	char	*string;
-	int		i;
-	int		j;
+	char	*ptr;
+	size_t	i;
+	size_t	j;
 
-	if (!s1 || !s2)
+	ptr = malloc(s1len + s2len + 1);
+	if (!ptr)
 		return (NULL);
-	string = malloc((ft_strlen(s1) + ft_strlen(s2) + 1) * sizeof(char));
-	if (string == NULL)
-		return (NULL);
-	j = 0;
-	i = -1;
-	while (s1[++i])
-	{
-		string[j] = s1[i];
-		j++;
-	}
 	i = 0;
-	while (s2[i])
+	j = 0;
+	while (i < s1len)
 	{
-		string[j] = s2[i];
+		ptr[i] = s1[i];
 		i++;
-		j++;
 	}
-	string[j] = '\0';
-	return (string);
+	while (j < s2len)
+	{
+		ptr[i] = s2[j];
+		j++;
+		i++;
+	}
+	ptr[i] = '\0';
+	return (ptr);
+}
+
+char	*ft_strjoin(char const *s1, char const *s2)
+{
+	size_t	s2len;
+	size_t	s1len;
+
+	if (!s1 && !s2)
+		return (NULL);
+	if (!s1)
+		return (ft_strdup(s2));
+	if (!s2)
+		return (ft_strdup(s1));
+	s1len = ft_strlen(s1);
+	s2len = ft_strlen(s2);
+	return (joining(s1len, s2len, s1, s2));
 }

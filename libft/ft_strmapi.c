@@ -3,31 +3,33 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strmapi.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ycontre <ycontre@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aaliali <aaliali@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2023/11/01 12:19:34 by ycontre           #+#    #+#             */
-/*   Updated: 2023/11/26 15:17:41 by ycontre          ###   ########.fr       */
+/*   Created: 2025/10/18 21:20:20 by aaliali           #+#    #+#             */
+/*   Updated: 2025/11/02 16:11:06 by aaliali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include"libft.h"
 
-char	*ft_strmapi(char *s, char (*f)(unsigned int, char))
+char	*ft_strmapi(char const *s, char (*f)(unsigned int, char))
 {
-	int		i;
-	char	*string;
+	unsigned int	i;
+	size_t			slen;
+	char			*ptr;
 
-	if (s == NULL || f == NULL)
+	if (!s || !f)
 		return (NULL);
-	string = malloc(sizeof(char) * (ft_strlen(s) + 1));
-	if (string == NULL)
+	slen = ft_strlen(s);
+	ptr = malloc(slen + 1);
+	if (!ptr)
 		return (NULL);
 	i = 0;
 	while (s[i])
 	{
-		string[i] = f(i, s[i]);
+		ptr[i] = f(i, s[i]);
 		i++;
 	}
-	string[i] = '\0';
-	return (string);
+	ptr[i] = '\0';
+	return (ptr);
 }

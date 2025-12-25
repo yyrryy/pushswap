@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   algorithm.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ycontre <ycontre@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aaliali <aaliali@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2023/11/17 15:56:27 by ycontre           #+#    #+#             */
-/*   Updated: 2023/11/29 15:17:52 by ycontre          ###   ########.fr       */
+/*   Created: 2025/12/24 15:30:24 by aaliali           #+#    #+#             */
+/*   Updated: 2025/12/24 22:19:37 by aaliali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-int	r_top(t_elem *stack_a, int index, char *r, char *rr)
+int	r_top(t_stack *stack_a, int index, char *r, char *rr)
 {
 	int	op;
 	int	nb_op;
@@ -41,7 +41,7 @@ int	r_top(t_elem *stack_a, int index, char *r, char *rr)
 	return (sign * op);
 }
 
-void	resolve_coherences(t_elem *stack_a, t_elem *stack_b, int index)
+void	resolve_coherences(t_stack *stack_a, t_stack *stack_b, int index)
 {
 	int	dist;
 
@@ -65,7 +65,7 @@ void	resolve_coherences(t_elem *stack_a, t_elem *stack_b, int index)
 	}
 }
 
-void	resolve_num(t_elem *stack_a, t_elem *stack_b, int index, int stack_size)
+void	resolve_num(t_stack *stack_a, t_stack *stack_b, int index, int stack_size)
 {
 	int	start;
 	int	same;
@@ -91,7 +91,7 @@ void	resolve_num(t_elem *stack_a, t_elem *stack_b, int index, int stack_size)
 	push_stack(stack_a, stack_b, "pa\n");
 }
 
-int	get_median(t_elem *stack)
+int	get_median(t_stack *stack)
 {
 	int	start;
 	int	end;
@@ -107,7 +107,7 @@ int	get_median(t_elem *stack)
 	return (-1);
 }
 
-void	resolve_stack(t_elem *stack_a, t_elem *stack_b, int stack_size)
+void	resolve_stack(t_stack *stack_a, t_stack *stack_b, int stack_size)
 {
 	int	index;
 	int	median;

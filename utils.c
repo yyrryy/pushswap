@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ycontre <ycontre@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aaliali <aaliali@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2023/11/24 17:32:10 by ycontre           #+#    #+#             */
-/*   Updated: 2023/11/29 15:17:44 by ycontre          ###   ########.fr       */
+/*   Created: 2025/12/24 17:32:10 by aaliali           #+#    #+#             */
+/*   Updated: 2025/12/24 22:19:37 by aaliali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ int	ft_max(int a, int b)
 	return (b);
 }
 
-int	get_start_stack(t_elem *stack)
+int	get_start_stack(t_stack *stack)
 {
 	int	first;
 
@@ -38,7 +38,7 @@ int	get_start_stack(t_elem *stack)
 	return (first);
 }
 
-int	get_end_stack(t_elem *stack)
+int	get_end_stack(t_stack *stack)
 {
 	int	end;
 
@@ -49,7 +49,7 @@ int	get_end_stack(t_elem *stack)
 	return (end);
 }
 
-int	is_median(t_elem *stack, int num)
+int	is_median(t_stack *stack, int num)
 {
 	int	start;
 	int	end;

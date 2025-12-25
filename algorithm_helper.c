@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   algorithm_helper.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ycontre <ycontre@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aaliali <aaliali@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2023/11/22 12:02:46 by ycontre           #+#    #+#             */
-/*   Updated: 2023/11/29 13:38:20 by ycontre          ###   ########.fr       */
+/*   Created: 2025/12/22 12:02:46 by aaliali           #+#    #+#             */
+/*   Updated: 2025/12/24 22:19:37 by aaliali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-void	resolve_three(t_elem *stack)
+void	resolve_three(t_stack *stack)
 {
 	int	start;
 	int	end;
@@ -36,7 +36,7 @@ void	resolve_three(t_elem *stack)
 		shift_down(stack, "rra\n");
 }
 
-int	get_op_for_topplace(t_elem *stack_a, int index, int reel)
+int	get_op_for_topplace(t_stack *stack_a, int index, int reel)
 {
 	int	count_op;
 	int	start;
@@ -58,11 +58,11 @@ int	get_op_for_topplace(t_elem *stack_a, int index, int reel)
 	return (count_op);
 }
 
-int	get_op_for_gplace(t_elem *a, t_elem *b, int index)
+int	get_op_for_gplace(t_stack *a, t_stack *b, int index)
 {
 	int		count_op;
 	int		coherence;
-	t_elem	min_num_behind;
+	t_stack	min_num_behind;
 
 	count_op = 0;
 	count_op += get_op_for_topplace(a, index, 0);
@@ -81,7 +81,7 @@ int	get_op_for_gplace(t_elem *a, t_elem *b, int index)
 	return (count_op + 1);
 }
 
-int	get_coherences(t_elem *stack_a, t_elem *stack_b, int index)
+int	get_coherences(t_stack *stack_a, t_stack *stack_b, int index)
 {
 	int	op_a;
 	int	op_b;
@@ -105,12 +105,12 @@ int	get_coherences(t_elem *stack_a, t_elem *stack_b, int index)
 	return (dist);
 }
 
-int	get_best_op_index(t_elem *stack_a, t_elem *stack_b, int stack_size)
+int	get_best_op_index(t_stack *stack_a, t_stack *stack_b, int stack_size)
 {
 	int		i;
 	int		cost;
 	int		start;
-	t_elem	minsort;
+	t_stack	minsort;
 
 	start = get_start_stack(stack_a);
 	i = start;

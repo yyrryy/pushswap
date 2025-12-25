@@ -3,40 +3,48 @@
 /*                                                        :::      ::::::::   */
 /*   ft_atoi.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ycontre <ycontre@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aaliali <aaliali@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2023/10/30 15:32:54 by ycontre           #+#    #+#             */
-/*   Updated: 2023/11/29 15:19:48 by ycontre          ###   ########.fr       */
+/*   Created: 2025/10/15 10:24:30 by aaliali           #+#    #+#             */
+/*   Updated: 2025/11/05 11:51:16 by aaliali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include"libft.h"
 
-long int	ft_atoi(const char *str)
+static int	checkedge(int i, const char *str, int s)
 {
-	long int	final_result;
-	int			i;
-	int			sign;
+	long	r;
 
-	if (!str)
-		return (0);
-	i = 0;
-	while ((str[i] >= 9 && str[i] <= 13) || str[i] == 32)
+	r = 0;
+	while (str[i] >= 48 && str[i] <= 57)
+	{
+		if (r > (LONG_MAX - (str[i] - '0')) / 10)
+		{
+			if (s == -1)
+				return (0);
+			return (-1);
+		}
+		r = r * 10 + (str[i] - '0');
 		i++;
-	sign = 1;
+	}
+	return (r * s);
+}
+
+int	ft_atoi(const char *str)
+{
+	int			s;
+	int			i;
+
+	s = 1;
+	i = 0;
+	while (str[i] == 32 || (str[i] >= 9 && str[i] <= 13))
+		i++;
 	if (str[i] == '-' || str[i] == '+')
 	{
 		if (str[i] == '-')
-			sign = -1;
+			s *= -1;
 		i++;
 	}
-	final_result = 0;
-	while (str[i] != '\0' && (str[i] >= '0' && str[i] <= '9'))
-	{
-		final_result = final_result * 10 + (str[i] - 48);
-		i++;
-	}
-	if (final_result * sign > 2147483647 || final_result * sign < -2147483648)
-		return (2147483650);
-	return (final_result * sign);
+	return (checkedge(i, str, s));
 }

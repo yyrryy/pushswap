@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_striteri.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ycontre <ycontre@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aaliali <aaliali@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2023/11/01 12:31:21 by ycontre           #+#    #+#             */
-/*   Updated: 2023/11/03 14:52:35 by ycontre          ###   ########.fr       */
+/*   Created: 2025/10/18 21:30:49 by aaliali           #+#    #+#             */
+/*   Updated: 2025/11/01 14:37:19 by aaliali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,14 +14,14 @@
 
 void	ft_striteri(char *s, void (*f)(unsigned int, char*))
 {
-	int	i;
+	unsigned int	i;
 
-	if (s == NULL || f == NULL)
+	if (!s || !f)
 		return ;
 	i = 0;
 	while (s[i])
 	{
-		f(i, s + i);
+		f(i, (char *)&s[i]);
 		i++;
 	}
 }

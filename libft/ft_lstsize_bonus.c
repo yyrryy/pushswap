@@ -1,33 +1,26 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   utils.c                                            :+:      :+:    :+:   */
+/*   ft_lstsize_bonus.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ycontre <ycontre@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aaliali <aaliali@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2023/11/26 15:39:15 by ycontre           #+#    #+#             */
-/*   Updated: 2023/11/29 15:19:22 by ycontre          ###   ########.fr       */
+/*   Created: 2025/10/19 09:19:35 by aaliali           #+#    #+#             */
+/*   Updated: 2025/10/28 11:30:01 by aaliali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../checker.h"
+#include"libft.h"
 
-int	args_len(char **split_args)
+int	ft_lstsize(t_list *lst)
 {
 	int	i;
 
 	i = 0;
-	while (split_args[i])
+	while (lst)
+	{
+		lst = lst->next;
 		i++;
+	}
 	return (i);
-}
-
-char	**split_args(int *argc, char **argv, int *tofree)
-{
-	char	**split_args;
-
-	split_args = ft_split_mult(argv[0], " \t\n");
-	*argc = args_len(split_args) + 1;
-	*tofree = 1;
-	return (split_args);
 }

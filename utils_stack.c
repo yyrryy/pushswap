@@ -3,21 +3,21 @@
 /*                                                        :::      ::::::::   */
 /*   utils_stack.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ycontre <ycontre@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aaliali <aaliali@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2023/11/16 16:27:17 by ycontre           #+#    #+#             */
-/*   Updated: 2023/11/29 13:40:23 by ycontre          ###   ########.fr       */
+/*   Created: 2025/12/16 16:27:17 by aaliali           #+#    #+#             */
+/*   Updated: 2025/12/24 22:19:37 by aaliali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-t_elem	*create_tab(int argc, char **argv, int boolean)
+t_stack	*create_tab(int argc, char **argv, int boolean)
 {
-	t_elem	*tab;
+	t_stack	*tab;
 	int		i;
 
-	tab = malloc(sizeof(t_elem) * (argc + 1));
+	tab = malloc(sizeof(t_stack) * (argc + 1));
 	if (tab == NULL)
 		return (NULL);
 	i = 0;
@@ -40,7 +40,7 @@ t_elem	*create_tab(int argc, char **argv, int boolean)
 	return (tab);
 }
 
-t_elem	get_min_stack(t_elem *stack)
+t_stack	get_min_stack(t_stack *stack)
 {
 	int	start;
 	int	end;
@@ -58,7 +58,7 @@ t_elem	get_min_stack(t_elem *stack)
 	return (stack[min]);
 }
 
-t_elem	get_max_stack(t_elem *stack, int treshold)
+t_stack	get_max_stack(t_stack *stack, int treshold)
 {
 	int	start;
 	int	end;
@@ -78,7 +78,7 @@ t_elem	get_max_stack(t_elem *stack, int treshold)
 	return (stack[max]);
 }
 
-t_elem	get_min_above_tresh(t_elem *stack, int treshold)
+t_stack	get_min_above_tresh(t_stack *stack, int treshold)
 {
 	int	start;
 	int	end;
@@ -99,7 +99,7 @@ t_elem	get_min_above_tresh(t_elem *stack, int treshold)
 	return (stack[min]);
 }
 
-int	is_sorted(t_elem *stack)
+int	is_sorted(t_stack *stack)
 {
 	int	i;
 

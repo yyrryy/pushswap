@@ -3,88 +3,79 @@
 /*                                                        :::      ::::::::   */
 /*   ft_itoa.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ycontre <ycontre@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aaliali <aaliali@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2023/10/31 11:27:22 by ycontre           #+#    #+#             */
-/*   Updated: 2023/11/05 18:13:09 by ycontre          ###   ########.fr       */
+/*   Created: 2025/10/18 13:08:04 by aaliali           #+#    #+#             */
+/*   Updated: 2025/10/30 22:58:21 by aaliali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include"libft.h"
 
-static int	ft_count_num(int num)
+static int	countdigits(long n)
 {
-	int	i;
+	int	c;
 
-	if (num == 0)
-		return (1);
-	i = 0;
-	while (num >= 1)
+	c = 0;
+	while (n)
 	{
-		num /= 10;
-		i++;
+		n /= 10;
+		c++;
 	}
-	return (i);
+	return (c);
 }
 
-static void	ft_rev_char_tab(char *tab, int size)
+static char	*cases(int digits, long nb, int isnegative)
 {
-	int	i;
-	int	temp;
-
-	i = 0;
-	while (i < size / 2)
-	{
-		temp = tab[i];
-		tab[i] = tab[size - 1 - i];
-		tab[size - 1 - i] = temp;
-		i++;
-	}
-}
-
-static char	*fill_int(void)
-{
-	char	*string;
+	int		toalloc;
 	int		i;
+	char	*ptr;
 
-	string = malloc(sizeof(char) * 12);
-	if (string == NULL)
+	toalloc = digits + isnegative;
+	ptr = malloc(toalloc + 1);
+	if (!ptr)
 		return (NULL);
-	i = 0;
-	while ("-2147483648"[i])
+	ptr[toalloc] = '\0';
+	i = toalloc - 1;
+	while (digits--)
 	{
-		string[i] = "-2147483648"[i];
-		i++;
+		ptr[i--] = (nb % 10) + '0';
+		nb /= 10;
 	}
-	string[i] = '\0';
-	return (string);
+	if (isnegative)
+		ptr[0] = '-';
+	return (ptr);
+}
+
+static char	*fillptr(long nb)
+{
+	int	digits;
+	int	isnegative;
+
+	isnegative = 0;
+	if (nb < 0)
+	{
+		isnegative = 1;
+		nb = -nb;
+	}
+	digits = countdigits(nb);
+	return (cases(digits, nb, isnegative));
 }
 
 char	*ft_itoa(int n)
 {
-	int		i;
-	int		len;
-	int		sign;
-	char	*string;
+	char	*ptr;
+	long	nb;
 
-	sign = (n < 0);
-	if (n == -2147483648)
-		return (fill_int());
-	else if (n < 0)
-		n *= -1;
-	len = ft_count_num(n);
-	string = malloc(sizeof(char) * (len + 1 + sign));
-	if (string == NULL)
-		return (NULL);
-	i = 0;
-	while (i < len)
+	nb = n;
+	if (nb == 0)
 	{
-		string[i] = 48 + (n % 10);
-		n /= 10;
-		i++;
+		ptr = malloc(2);
+		if (!ptr)
+			return (NULL);
+		ptr[0] = '0';
+		ptr[1] = '\0';
+		return (ptr);
 	}
-	string[i] = '-';
-	ft_rev_char_tab(string, len + sign);
-	string[i + sign] = '\0';
-	return (string);
+	return (fillptr(nb));
 }

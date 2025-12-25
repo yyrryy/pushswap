@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_lstmap.c                                        :+:      :+:    :+:   */
+/*   ft_lstmap_bonus.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ycontre <ycontre@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aaliali <aaliali@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2023/11/01 17:14:32 by ycontre           #+#    #+#             */
-/*   Updated: 2023/11/03 14:33:17 by ycontre          ###   ########.fr       */
+/*   Created: 2025/10/19 12:35:48 by aaliali           #+#    #+#             */
+/*   Updated: 2025/11/01 16:54:09 by aaliali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,22 +14,27 @@
 
 t_list	*ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *))
 {
-	t_list	*new_list;
-	t_list	*temp;
+	t_list	*newlist;
+	t_list	*newnode;
+	void	*newcontent;
 
-	new_list = NULL;
-	if (lst == NULL || f == NULL || del == NULL)
+	if (!lst || !f || !del)
 		return (NULL);
+	newlist = NULL;
 	while (lst)
 	{
-		temp = ft_lstnew((*f)(lst->content));
-		if (temp == NULL)
+		newcontent = f(lst->content);
+		if (!newcontent)
+			return (ft_lstclear(&newlist, del), NULL);
+		newnode = ft_lstnew(newcontent);
+		if (!newnode)
 		{
-			ft_lstclear(&new_list, del);
+			del(newcontent);
+			ft_lstclear(&newlist, del);
 			return (NULL);
 		}
-		ft_lstadd_back(&new_list, temp);
+		ft_lstadd_back(&newlist, newnode);
 		lst = lst->next;
 	}
-	return (new_list);
+	return (newlist);
 }

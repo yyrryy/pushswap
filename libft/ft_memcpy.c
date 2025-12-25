@@ -3,25 +3,29 @@
 /*                                                        :::      ::::::::   */
 /*   ft_memcpy.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ycontre <ycontre@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aaliali <aaliali@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2023/10/30 12:31:14 by ycontre           #+#    #+#             */
-/*   Updated: 2023/11/26 15:15:46 by ycontre          ###   ########.fr       */
+/*   Created: 2025/10/16 09:26:09 by aaliali           #+#    #+#             */
+/*   Updated: 2025/11/04 11:37:30 by aaliali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include"libft.h"
 
-void	*ft_memcpy(void *dest, void *src, size_t n)
+void	*ft_memcpy(void *dest, const void *src, size_t n)
 {
-	size_t	i;
+	size_t				i;
+	const unsigned char	*ptr1;
+	unsigned char		*ptr2;
 
-	if (dest == NULL || src == NULL)
-		return (dest);
+	if (!dest && !src)
+		return (NULL);
 	i = 0;
+	ptr1 = (const unsigned char *)src;
+	ptr2 = (unsigned char *)dest;
 	while (i < n)
 	{
-		((char *)dest)[i] = ((char *)src)[i];
+		ptr2[i] = ptr1[i];
 		i++;
 	}
 	return (dest);

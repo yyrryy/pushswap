@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   operations.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ycontre <ycontre@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aaliali <aaliali@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2023/11/16 16:24:53 by ycontre           #+#    #+#             */
-/*   Updated: 2023/11/29 13:42:21 by ycontre          ###   ########.fr       */
+/*   Created: 2025/12/16 16:24:53 by aaliali           #+#    #+#             */
+/*   Updated: 2025/12/24 22:19:37 by aaliali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-void	push_stack(t_elem *stack_a, t_elem *stack_b, char *str)
+void	push_stack(t_stack *stack_a, t_stack *stack_b, char *str)
 {
 	int	first;
 	int	end;
@@ -31,7 +31,7 @@ void	push_stack(t_elem *stack_a, t_elem *stack_b, char *str)
 	ft_putstr_fd(str, 1);
 }
 
-void	shift_up(t_elem *stack, char *str)
+void	shift_up(t_stack *stack, char *str)
 {
 	int	start;
 	int	end;
@@ -59,7 +59,7 @@ void	shift_up(t_elem *stack, char *str)
 	ft_putstr_fd(str, 1);
 }
 
-void	shift_down(t_elem *stack, char *str)
+void	shift_down(t_stack *stack, char *str)
 {
 	int	start;
 	int	end;
@@ -87,7 +87,7 @@ void	shift_down(t_elem *stack, char *str)
 	ft_putstr_fd(str, 1);
 }
 
-void	ft_swap(t_elem *stack, char *msg)
+void	ft_swap(t_stack *stack, char *msg)
 {
 	int	start;
 	int	temp;
@@ -99,7 +99,7 @@ void	ft_swap(t_elem *stack, char *msg)
 	ft_putstr_fd(msg, 1);
 }
 
-void	ft_double_shift(t_elem *stack_a, t_elem *stack_b, int down_up)
+void	ft_double_shift(t_stack *stack_a, t_stack *stack_b, int down_up)
 {
 	if (down_up == 1)
 	{

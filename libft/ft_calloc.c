@@ -3,28 +3,28 @@
 /*                                                        :::      ::::::::   */
 /*   ft_calloc.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ycontre <ycontre@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aaliali <aaliali@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2023/10/30 15:40:51 by ycontre           #+#    #+#             */
-/*   Updated: 2023/11/03 14:57:28 by ycontre          ###   ########.fr       */
+/*   Created: 2025/10/16 09:26:09 by aaliali           #+#    #+#             */
+/*   Updated: 2025/11/03 23:20:25 by aaliali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include"libft.h"
 
-void	*ft_calloc(size_t nmemb, size_t size)
+void	*ft_calloc(size_t elements, size_t size)
 {
 	void	*ptr;
+	size_t	len;
 
-	if (!nmemb || !size)
-		return (malloc(1));
-	if (nmemb * size > 4294967295)
+	if (elements == 0 || size == 0)
+		return (malloc(0));
+	if (elements > SIZE_MAX / size)
 		return (NULL);
-	if (size > 4294967295 || nmemb > 4294967295)
-		return (NULL);
-	ptr = malloc(nmemb * size);
+	len = elements * size;
+	ptr = malloc(len);
 	if (!ptr)
 		return (NULL);
-	ft_bzero(ptr, nmemb * size);
+	ft_memset(ptr, 0, len);
 	return (ptr);
 }

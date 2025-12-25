@@ -3,21 +3,19 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strlen.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ycontre <ycontre@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aaliali <aaliali@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2023/10/30 12:01:42 by ycontre           #+#    #+#             */
-/*   Updated: 2023/11/26 15:14:46 by ycontre          ###   ########.fr       */
+/*   Created: 2025/10/15 10:24:30 by aaliali           #+#    #+#             */
+/*   Updated: 2025/12/24 19:57:52 by aaliali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include"libft.h"
 
-size_t	ft_strlen(char *str)
+size_t	ft_strlen(const char *str)
 {
-	int	i;
+	size_t	i;
 
-	if (str == NULL)
-		return (0);
 	i = 0;
 	while (str[i])
 		i++;

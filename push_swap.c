@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ycontre <ycontre@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aaliali <aaliali@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2023/11/11 16:12:32 by ycontre           #+#    #+#             */
-/*   Updated: 2023/11/29 13:39:23 by ycontre          ###   ########.fr       */
+/*   Created: 2025/12/11 16:12:32 by aaliali           #+#    #+#             */
+/*   Updated: 2025/12/24 22:19:37 by aaliali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-void	choose_resolve(t_elem *stack_a, t_elem *stack_b, int argc)
+void	choose_resolve(t_stack *stack_a, t_stack *stack_b, int argc)
 {
 	if (argc == 3)
 	{
@@ -45,7 +45,7 @@ char	**split_args(int *argc, char **argv, int *tofree)
 	return (split_args);
 }
 
-void	ft_free(t_elem *stack_a, t_elem *stack_b, char **split_list, int tofree)
+void	ft_free(t_stack *stack_a, t_stack *stack_b, char **split_list, int tofree)
 {
 	int	i;
 
@@ -69,8 +69,8 @@ void	ft_free(t_elem *stack_a, t_elem *stack_b, char **split_list, int tofree)
 int	main(int argc, char **argv)
 {
 	int		error;
-	t_elem	*stack_a;
-	t_elem	*stack_b;
+	t_stack	*stack_a;
+	t_stack	*stack_b;
 	char	**split_list;
 	int		tofree;
 

@@ -3,31 +3,31 @@
 /*                                                        :::      ::::::::   */
 /*   ft_putnbr_fd.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ycontre <ycontre@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aaliali <aaliali@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2023/11/01 12:50:36 by ycontre           #+#    #+#             */
-/*   Updated: 2023/11/03 14:52:17 by ycontre          ###   ########.fr       */
+/*   Created: 2025/10/18 21:52:12 by aaliali           #+#    #+#             */
+/*   Updated: 2025/11/02 14:10:50 by aaliali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include"libft.h"
 
 void	ft_putnbr_fd(int n, int fd)
 {
-	unsigned int	nb;
+	char	nbrtoch;
 
+	if (n == -2147483648)
+	{
+		write(fd, "-2147483648", 11);
+		return ;
+	}
 	if (n < 0)
 	{
-		ft_putchar_fd('-', fd);
-		nb = n * -1;
+		write(fd, "-", 1);
+		n = -n;
 	}
-	else
-		nb = n;
-	if (nb <= 9)
-		ft_putchar_fd('0' + nb, fd);
-	else
-	{
-		ft_putnbr_fd(nb / 10, fd);
-		ft_putchar_fd('0' + nb % 10, fd);
-	}
+	if (n >= 10)
+		ft_putnbr_fd(n / 10, fd);
+	nbrtoch = (n % 10) + '0';
+	write(fd, &nbrtoch, 1);
 }

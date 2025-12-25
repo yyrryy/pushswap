@@ -3,30 +3,33 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strdup.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ycontre <ycontre@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aaliali <aaliali@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2023/10/30 16:01:16 by ycontre           #+#    #+#             */
-/*   Updated: 2023/11/26 15:16:51 by ycontre          ###   ########.fr       */
+/*   Created: 2025/10/19 20:18:15 by aaliali           #+#    #+#             */
+/*   Updated: 2025/11/05 15:40:07 by aaliali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-char	*ft_strdup(char *s)
+char	*ft_strdup(const char *str)
 {
-	char	*new_string;
+	size_t	len;
+	char	*newstr;
 	int		i;
-	int		str_len;
 
-	if (!s)
+	if (!str)
 		return (NULL);
-	str_len = ft_strlen(s);
-	new_string = malloc(sizeof(char) * (str_len + 1));
-	if (new_string == NULL)
+	len = ft_strlen(str);
+	newstr = malloc(len + 1);
+	if (!newstr)
 		return (NULL);
-	i = -1;
-	while (++i < str_len)
-		new_string[i] = s[i];
-	new_string[i] = '\0';
-	return (new_string);
+	i = 0;
+	while (str[i])
+	{
+		newstr[i] = str[i];
+		i++;
+	}
+	newstr[i] = '\0';
+	return (newstr);
 }
